@@ -1,7 +1,7 @@
-// Глобальные переменные
+
 let currentUser = null;
 
-// Функция для отображения меню в зависимости от состояния авторизации
+
 function renderMenu() {
     const menuContainer = document.getElementById('mainMenu');
     
@@ -245,3 +245,4 @@ document.addEventListener('DOMContentLoaded', function() {
     checkSavedUser();
     renderMenu();
 });
+

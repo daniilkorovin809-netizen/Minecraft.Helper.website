@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Minecraft Helper | Презентация проекта</title>
+    <!-- ✅ Правильный шрифт с поддержкой русского -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Press Start 2P', 'Courier New', monospace;
+            background: #0a0a0f;
+            background-image: radial-gradient(circle at 25% 50%, rgba(46, 31, 17, 0.4) 0%, #0a0a0f 90%);
+            color: #fff;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .slides-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 10;
+        }
+
+        /* Стилизация скролла внутри слайда */
+        .slide::-webkit-scrollbar {
+            width: 6px;
+        }
+        .slide::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        .slide::-webkit-scrollbar-thumb {
+            background: #E38C2C;
+            border-radius: 3px;
+        }
+
+        .slide-content {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            animation: fadeSlide 0.5s ease-out;
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Заголовки */
+        h1 {
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(1.8rem, 8vw, 3.5rem);
+            font-weight: 400;
+            background: linear-gradient(135deg, #F3B33D, #E38C2C, #6D6D6D);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 4px 4px 0 rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            display: inline-block;
+            line-height: 1.4;
+        }
+
+        h2 {
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(1rem, 5vw, 1.6rem);
+            font-weight: 400;
+            margin-bottom: 35px;
+            display: inline-block;
+            background: rgba(0,0,0,0.6);
+            padding: 12px 25px;
+            border-left: 5px solid #F3B33D;
+            backdrop-filter: blur(4px);
+            line-height: 1.4;
+        }
+
+        /* Карточки статистики */
+        .stats {
+            display: flex;
+            gap: 25px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        .stat-card {
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            border: 2px solid rgba(243, 179, 61, 0.5);
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+            transition: 0.2s;
+        }
+        .stat-card:hover {
+            border-color: #F3B33D;
+            transform: translateY(-3px);
+        }
+        .stat-number {
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(1.2rem, 5vw, 2rem);
+            background: linear-gradient(135deg, #F3B33D, #E38C2C);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+        }
+        .stat-label {
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(0.5rem, 3vw, 0.7rem);
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        /* Сетки */
+        .grid-2col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+            align-items: start;
+        }
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin: 25px 0;
+        }
+        .feature-card {
+            background: rgba(20,20,28,0.8);
+            backdrop-filter: blur(8px);
+            border: 2px solid #E38C2C;
+            border-radius: 20px;
+            padding: 28px 20px;
+            text-align: center;
+            transition: 0.2s;
+        }
+        .feature-card:hover {
+            background: rgba(227, 140, 44, 0.15);
+            transform: scale(1.02);
+            border-color: #F3B33D;
+        }
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        .card-title {
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(0.7rem, 3.5vw, 0.9rem);
+            color: #F3B33D;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        .card-desc {
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(0.45rem, 2.5vw, 0.55rem);
+            color: #bbb;
+            line-height: 1.5;
+        }
+
+        /* Список с галочками */
+        .check-list {
+            list-style: none;
+            padding: 0;
+        }
+        .check-list li {
+            font-family: 'Press Start 2P', monospace;
+            padding: 14px 0 14px 40px;
+            position: relative;
+            font-size: clamp(0.5rem, 2.8vw, 0.65rem);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            line-height: 1.5;
+        }
+        .check-list li:before {
+            content: "✅";
+            position: absolute;
+            left: 0;
+            top: 12px;
+            font-size: 0.9rem;
+        }
+
+        /* Панели */
+        .minecraft-panel {
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(12px);
+            border: 2px solid rgba(227, 140, 44, 0.4);
+            border-radius: 24px;
+            padding: 28px;
+            transition: 0.2s;
+        }
+        .minecraft-panel:hover {
+            border-color: #F3B33D;
+        }
+
+        /* QR и кнопка */
+        .qr-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            display: inline-block;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        .qr-card img {
+            width: 130px;
+            height: 130px;
+        }
+        .qr-card div:first-child {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.6rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .site-button {
+            display: inline-block;
+            background: #E38C2C;
+            color: white;
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(0.55rem, 3vw, 0.7rem);
+            padding: 14px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            margin-top: 20px;
+            transition: 0.1s linear;
+            box-shadow: 0 6px 0 #6D4C2C;
+            transform: translateY(-2px);
+            letter-spacing: 1px;
+        }
+        .site-button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #6D4C2C;
+        }
+
+        /* Навигация */
+        .nav-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            display: flex;
+            gap: 12px;
+        }
+        .nav-btn {
+            background: rgba(0,0,0,0.7);
+            border: 2px solid #E38C2C;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.6rem;
+            color: #F3B33D;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            transition: 0.05s linear;
+        }
+        .nav-btn:active {
+            transform: scale(0.92);
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.7rem;
+            z-index: 100;
+            border: 1px solid #E38C2C;
+        }
+
+        footer {
+            position: fixed;
+            bottom: 12px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.45rem;
+            color: #555;
+            z-index: 99;
+            font-family: 'Press Start 2P', monospace;
+        }
+
+        /* Центрирование текста */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-4 {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="slides-container">
+    <!-- СЛАЙД 1: ТИТУЛ -->
+    <div class="slide active" data-slide="0">
+        <div class="slide-content text-center">
+            <div style="font-size: 4.5rem; filter: drop-shadow(0 8px 12px black); margin-bottom: 20px;">⛏️</div>
+            <h1>MINECRAFT HELPER</h1>
+            <p style="font-family: 'Press Start 2P', monospace; font-size: clamp(0.55rem, 3.5vw, 0.8rem); color: #FFCF9A; margin: 25px 0 20px;">ИНФОРМАЦИОННЫЙ ПОРТАЛ ДЛЯ ИГРОКОВ</p>
+            <div style="margin-top: 80px;">
+                <p style="font-family: 'Press Start 2P', monospace; font-size: clamp(0.55rem, 3vw, 0.7rem);">ВЫПОЛНИЛ: <strong>[КОРОВИН ДАНИИЛ]</strong></p>
+                <p style="font-family: 'Press Start 2P', monospace; font-size: clamp(0.5rem, 2.5vw, 0.6rem); color: #aaa; margin-top: 15px;">ПРЕЧИСТЕНСКАЯ ШКОЛА, 8 КЛАСС | 2026</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- СЛАЙД 2: ПРОБЛЕМА -->
+    <div class="slide" data-slide="1">
+        <div class="slide-content">
+            <h2>⚠️ ПРОБЛЕМА</h2>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number">300 МЛН+</div>
+                    <div class="stat-label">ИГРОКОВ ВО ВСЁМ МИРЕ</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">~40%</div>
+                    <div class="stat-label">РУССКОЯЗЫЧНЫЕ</div>
+                </div>
+            </div>
+            <div class="minecraft-panel">
+                <ul class="check-list">
+                    <li>КАЧЕСТВЕННЫХ ГАЙДОВ НА РУССКОМ — ЕДИНИЦЫ</li>
+                    <li>ИНФОРМАЦИЯ РАЗБРОСАНА ПО YOUTUBE, ВИКИ, ФОРУМАМ</li>
+                    <li>НОВИЧКИ ТЕРЯЮТСЯ В УСТАРЕВШИХ ДАННЫХ</li>
+                </ul>
+            </div>
+            <p class="text-center mt-4" style="font-family: 'Press Start 2P', monospace; font-size: clamp(0.55rem, 3vw, 0.7rem); color: #F3B33D;">→ НУЖЕН ЕДИНЫЙ РУССКОЯЗЫЧНЫЙ ПОРТАЛ</p>
+        </div>
+    </div>
+
+    <!-- СЛАЙД 3: РЕШЕНИЕ -->
+    <div class="slide" data-slide="2">
+        <div class="slide-content">
+            <h2>💡 РЕШЕНИЕ</h2>
+            <div class="grid-cards">
+                <div class="feature-card">
+                    <div class="card-icon">📱💻</div>
+                    <div class="card-title">АДАПТИВНОСТЬ</div>
+                    <div class="card-desc">ПК, ПЛАНШЕТ, ТЕЛЕФОН — ВЕЗДЕ УДОБНО</div>
+                </div>
+                <div class="feature-card">
+                    <div class="card-icon">🔒</div>
+                    <div class="card-title">РЕГИСТРАЦИЯ</div>
+                    <div class="card-desc">LOCALSTORAGE, ДАННЫЕ СОХРАНЯЮТСЯ</div>
+                </div>
+                <div class="feature-card">
+                    <div class="card-icon">✨</div>
+                    <div class="card-title">АНИМАЦИИ</div>
+                    <div class="card-desc">БУРГЕР-МЕНЮ, ПЛАВНЫЕ ПЕРЕХОДЫ</div>
+                </div>
+            </div>
+            <div class="minecraft-panel text-center" style="padding: 20px;">
+                <span style="font-family: 'Press Start 2P', monospace; font-size: clamp(0.5rem, 3vw, 0.65rem);">⚡ САЙТ УЖЕ РАБОТАЕТ И ДОСТУПЕН КАЖДОМУ</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- СЛАЙД 4: ФУНКЦИОНАЛ -->
+    <div class="slide" data-slide="3">
+        <div class="slide-content">
+            <h2>⚙️ ФУНКЦИОНАЛ</h2>
+            <div class="grid-2col">
+                <ul class="check-list">
+                    <li>АДАПТИВНАЯ ВЁРСТКА</li>
+                    <li>БУРГЕР-МЕНЮ С АНИМАЦИЕЙ</li>
+                    <li>РЕГИСТРАЦИЯ (LOCALSTORAGE)</li>
+                    <li>ПРОФИЛЬ С АВАТАРКОЙ</li>
+                    <li>БОКОВОЕ МЕНЮ ПОСЛЕ ВХОДА</li>
+                    <li>CSS-АНИМАЦИИ, ГРАДИЕНТЫ</li>
+                </ul>
+                <div style="background: rgba(243, 179, 61, 0.1); border-radius: 20px; padding: 30px; text-align: center;">
+                    <div style="font-size: 3.5rem;">🎮</div>
+                    <p style="font-family: 'Press Start 2P', monospace; font-size: clamp(0.5rem, 3vw, 0.65rem); margin-top: 15px;">MINECRAFT HELPER<br>ГОТОВ К ИСПОЛЬЗОВАНИЮ</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- СЛАЙД 5: ТЕХНОЛОГИИ -->
+    <div class="slide" data-slide="4">
+        <div class="slide-content">
+            <h2>🛠️ ТЕХНОЛОГИИ</h2>
+            <div class="grid-cards">
+                <div class="feature-card"><div class="card-icon">📄</div><div class="card-title">HTML5</div><div class="card-desc">СЕМАНТИКА</div></div>
+                <div class="feature-card"><div class="card-icon">🎨</div><div class="card-title">CSS3</div><div class="card-desc">FLEXBOX, GRID, АНИМАЦИИ</div></div>
+                <div class="feature-card"><div class="card-icon">⚡</div><div class="card-title">JAVASCRIPT</div><div class="card-desc">LOCALSTORAGE, ЛОГИКА</div></div>
+                <div class="feature-card"><div class="card-icon">🐙</div><div class="card-title">GIT + GITHUB</div><div class="card-desc">ХОСТИНГ, ВЕРСИОННОСТЬ</div></div>
+            </div>
+            <p class="text-center mt-4" style="background: #00000055; padding: 15px; border-radius: 50px; font-size: clamp(0.45rem, 2.5vw, 0.55rem);">🖌️ КОД НАПИСАН ВРУЧНУЮ, БЕЗ ФРЕЙМВОРКОВ</p>
+        </div>
+    </div>
+
+    <!-- СЛАЙД 6: ПЕРСПЕКТИВЫ -->
+    <div class="slide" data-slide="5">
+        <div class="slide-content">
+            <h2>🚀 ПЕРСПЕКТИВЫ</h2>
+            <div class="grid-cards">
+                <div class="feature-card"><div class="card-icon">🛠️</div><div class="card-title">КРАФТ-ВЕРСТАК</div><div class="card-desc">ТРЕНАЖЁР РЕЦЕПТОВ</div></div>
+                <div class="feature-card"><div class="card-icon">🧪</div><div class="card-title">ЗЕЛЬЕВАРКА</div><div class="card-desc">ПОШАГОВЫЕ РЕЦЕПТЫ</div></div>
+                <div class="feature-card"><div class="card-icon">⌨️</div><div class="card-title">КОНСОЛЬНЫЕ КОМАНДЫ</div><div class="card-desc">БАЗА С ФИЛЬТРАЦИЕЙ</div></div>
+                <div class="feature-card"><div class="card-icon">💬</div><div class="card-title">ФОРУМ</div><div class="card-desc">СООБЩЕСТВО</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- СЛАЙД 7: ЗАКЛЮЧЕНИЕ -->
+    <div class="slide" data-slide="6">
+        <div class="slide-content">
+            <h2>🎯 ЗАКЛЮЧЕНИЕ</h2>
+            <div class="grid-2col">
+                <div>
+                    <p style="font-family: 'Press Start 2P', monospace; font-size: clamp(0.55rem, 3vw, 0.65rem); margin-bottom: 15px;">✅ САЙТ УЖЕ РАБОТАЕТ</p>
+                    <ul class="check-list">
+                        <li>ПРОЕКТ ЛЕГКО РАСШИРЯТЬ</li>
+                        <li>НОВЫЕ МЕХАНИКИ И ГАЙДЫ</li>
+                        <li>РУССКОЯЗЫЧНОЕ СООБЩЕСТВО</li>
+                    </ul>
+                    <a href="#" class="site-button" id="siteLink">🌐 ОТКРЫТЬ САЙТ</a>
+                </div>
+                <div class="text-center">
+                    <div class="qr-card">
+                        <div>📱 QR-КОД</div>
+                        <img id="qrImage" src="" alt="QR-код">
+                        <div style="margin-top: 8px;">НАВЕДИТЕ КАМЕРУ</div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <span style="font-family: 'Press Start 2P', monospace; font-size: clamp(0.7rem, 4vw, 0.9rem); color: #E38C2C;">❤️ СПАСИБО ЗА ВНИМАНИЕ! ❤️</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Навигация -->
+<div class="slide-counter">
+    <span id="currentSlide">1</span> / <span id="totalSlides">7</span>
+</div>
+<div class="nav-controls">
+    <button class="nav-btn" id="prevBtn">◀</button>
+    <button class="nav-btn" id="nextBtn">▶</button>
+</div>
+<footer>MINECRAFT HELPER — ПРЕЗЕНТАЦИЯ ПРОЕКТА</footer>
+
+<script>
+    const slides = document.querySelectorAll('.slide');
+    const total = slides.length;
+    let current = 0;
+    document.getElementById('totalSlides').innerText = total;
+
+    function goToSlide(index) {
+        slides.forEach((s, i) => {
+            if (i === index) s.classList.add('active');
+            else s.classList.remove('active');
+        });
+        document.getElementById('currentSlide').innerText = index + 1;
+        current = index;
+    }
+    function next() { if (current < total-1) goToSlide(current+1); }
+    function prev() { if (current > 0) goToSlide(current-1); }
+
+    document.getElementById('nextBtn').onclick = next;
+    document.getElementById('prevBtn').onclick = prev;
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') next();
+        if (e.key === 'ArrowLeft') prev();
+    });
+
+    // Ссылка на сайт
+    const siteUrl = 'https://daniilkorovin809-netizen.github.io/Minecraft.Helper.website/';
+    const linkBtn = document.getElementById('siteLink');
+    linkBtn.href = siteUrl;
+    linkBtn.target = '_blank';
+
+    // QR-код
+    const qrImg = document.getElementById('qrImage');
+    qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(siteUrl)}`;
+</script>
+</body>
+</html>

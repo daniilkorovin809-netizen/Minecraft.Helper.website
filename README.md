@@ -29,5 +29,3 @@ daniilkorovin809-netizen
 2026
 
 
-## Ссылка на презентацию:
-https://drive.google.com/uc?export=download&id=1YirCRDjBIGQWqLN9_4VO249qjqHcxaPy

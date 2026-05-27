@@ -28,4 +28,8 @@ daniilkorovin809-netizen
 ## 📅 Год создания
 2026
 
+## Ссылка на презентацию
+https://daniilkorovin809-netizen.github.io/Minecraft.Helper.website/Presentation.html
+
+
 

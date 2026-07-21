@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8" />
-<title>Minecraft Helper</title>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-<!-- CSS файл -->
-<link rel="stylesheet" href="style.css">
-<!-- Иконка сайта -->
- <link rel="icon" type="image/png" href="favicon.png">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Helper</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- ИКОНКА САЙТА (favicon) -->
+    <!-- Положи файл favicon.png в ту же папку, что и index.html -->
+    <link rel="icon" type="image/png" href="favicon.png">
 </head>
 <body>
 
@@ -23,21 +24,21 @@
     </div>
     
     <div class="menu" id="mainMenu">
-        
+        <!-- Наполняется через JS -->
     </div>
 </header>
 
-
+<!-- Затемнение -->
 <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
 
-<!-- Боковое меню -->
+<!-- БОКОВОЕ МЕНЮ -->
 <div class="sidebar" id="sidebar">
     <div class="sidebar-header">
         <h3>🎮 Меню игрока</h3>
         <p id="sidebarUserStatus">🔒 Войдите в аккаунт</p>
     </div>
     <ul class="sidebar-menu" id="sidebarMenu">
-        <!-- Динамическое содержимое меню -->
+        <!-- Наполняется через JS -->
     </ul>
 </div>
 
@@ -77,7 +78,7 @@
     </div>
 </div>
 
-<!-- Якорь для верха страницы -->
+<!-- Якорь -->
 <div id="top"></div>
 
 <main id="main">
@@ -86,56 +87,69 @@
 </main>
 
 <!-- КАРТИНКА -->
-
 <div class="kartina">
     <img src="img/mine.jpg" alt="Скриншот Minecraft">
 </div>
 
+<!-- Блок "Игра без границ" -->
 <div class="game-info centered-container">
     <h3><strong>Игра без границ</strong></h3>
-    <p><strong>Minecraft – это игра-песочница, где вы можете строить всё, что угодно, из блоков! Нет конкретной цели, только ваш мир и ваша фантазия. Добывайте ресурсы, сражайтесь с монстрами, создавайте невероятные механизмы.</strong></p>
-    <p><strong>Режимы игры: Выживание (собирайте ресурсы, чтобы выжить), Творческий (неограниченные ресурсы), и Хардкор (одна жизнь). Играйте с друзьями, устанавливайте моды и расширяйте возможности игры!</strong></p>
+    
+    <div class="highlight-box orange">
+        <p><strong>Minecraft – это игра-песочница, где вы можете строить всё, что угодно, из блоков! Нет конкретной цели, только ваш мир и ваша фантазия. Добывайте ресурсы, сражайтесь с монстрами, создавайте невероятные механизмы.</strong></p>
+    </div>
+    
+    <div class="highlight-box cyan">
+        <p><strong>Режимы игры: Выживание (собирайте ресурсы, чтобы выжить), Творческий (неограниченные ресурсы), и Хардкор (одна жизнь). Играйте с друзьями, устанавливайте моды и расширяйте возможности игры!</strong></p>
+    </div>
 </div>
 
-<div class="centered-container">
-  <div class="section" id="about">
+<!-- История -->
+<div class="section" id="about">
     <h2><strong>История и развитие</strong></h2>
-    <p><strong>Игра началась как небольшой проект Маркуса "Notch" Перссона. Благодаря своей уникальности и возможностям, Minecraft быстро приобрела популярность и стала одной из самых продаваемых игр в истории.</strong></p>
-  </div>
+    <div class="highlight-box green">
+        <p><strong>Игра началась как небольшой проект Маркуса "Notch" Перссона. Благодаря своей уникальности и возможностям, Minecraft быстро приобрела популярность и стала одной из самых продаваемых игр в истории.</strong></p>
+    </div>
+</div>
 
-  <div class="section" id="features">
+<!-- Особенности игры -->
+<div class="section" id="features">
     <h2>Особенности игры</h2>
-    <ul>
-      <li><strong>Генерация мира</strong>: Уникальные случайные миры</li>
-      <li><strong>Многопользовательский режим</strong>: Игра с друзьями</li>
-      <li><strong>Моды и ресурспаки</strong>: Расширение возможностей</li>
-      <li><strong>Крафтинг и строительство</strong>: Создание всего, что угодно</li>
+    <ul class="uniform-list">
+        <li><strong>Генерация мира</strong>: Уникальные случайные миры</li>
+        <li><strong>Многопользовательский режим</strong>: Игра с друзьями</li>
+        <li><strong>Моды и ресурспаки</strong>: Расширение возможностей</li>
+        <li><strong>Крафтинг и строительство</strong>: Создание всего, что угодно</li>
     </ul>
-  </div>
+</div>
 
-  <div class="section" id="why">
+<!-- Почему стоит попробовать -->
+<div class="section" id="why">
     <h2>Почему стоит попробовать Minecraft?</h2>
-    <p><strong>Игра стимулирует креативность, навыки решения задач и командную работу. В открытом мире каждый может реализовать свои идеи.</strong></p>
-  </div>
+    <div class="highlight-box orange">
+        <p><strong>Игра стимулирует креативность, навыки решения задач и командную работу. В открытом мире каждый может реализовать свои идеи.</strong></p>
+    </div>
+</div>
 
-  <div class="section" id="tips">
+<!-- Полезные советы -->
+<div class="section" id="tips">
     <h2>Полезные советы для новичков</h2>
-    <ul>
-      <li><strong>Начинайте с простых построек</strong></li>
-      <li><strong>Изучайте разные режимы игры</strong></li>
-      <li><strong>Следите за обновлениями</strong></li>
-      <li><strong>Присоединяйтесь к сообществам</strong></li>
+    <ul class="uniform-list">
+        <li><strong>Начинайте с простых построек</strong></li>
+        <li><strong>Изучайте разные режимы игры</strong></li>
+        <li><strong>Следите за обновлениями</strong></li>
+        <li><strong>Присоединяйтесь к сообществам</strong></li>
     </ul>
-  </div>
+</div>
 
-  <div class="section" id="contact">
+<!-- Контакты -->
+<div class="section" id="contact">
     <h2><strong>Контакты</strong></h2>
-    <ul>
-      <li><strong>Email:</strong> minecraft-fan@example.com</li>
-      <li><strong>Телефон:</strong> +7 (999) 123-45-67</li>
-      <li><strong>Социальные сети:</strong> @minecraft_fan</li>
+    <ul class="uniform-list">
+        <li><strong>Email:</strong> minecraft-fan@example.com</li>
+        <li><strong>Телефон:</strong> +7 (999) 123-45-67</li>
+        <li><strong>Социальные сети:</strong> @minecraft_fan</li>
     </ul>
-  </div>
 </div>
 
 <footer>
@@ -145,7 +159,6 @@
         <p style="font-size: 0.8em;">Minecraft является товарным знаком Mojang Studios. Данный сайт не аффилирован с Mojang Studios.</p>
     </div>
 </footer>
-
 
 <script src="script.js"></script>
 </body>

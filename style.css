@@ -66,7 +66,7 @@ header {
     transition: all 0.3s ease;
     box-shadow: 0 4px 15px rgba(236, 124, 38, 0.3);
     position: relative;
-    z-index: 1002; /* Выше сайдбара и шапки */
+    z-index: 1002;
 }
 
 .burger-menu:hover {
@@ -95,19 +95,18 @@ header {
 }
 
 /* ==========================================
-   3. БОКОВОЕ МЕНЮИ ЗАТЕМНЕНИЕ
+   3. БОКОВОЕ МЕНЮ И ЗАТЕМНЕНИЕ
    ========================================== */
 .sidebar {
     position: fixed;
-    top: 0;
+    top: 80px;
     left: -350px;
     width: 320px;
-    height: 100vh;
-    padding-top: 80px; /* Отступ под шапку */
+    height: calc(100vh - 80px);
     background: linear-gradient(135deg, rgba(30, 30, 30, 0.98), rgba(20, 20, 20, 0.98));
     backdrop-filter: blur(15px);
     border-right: 3px solid rgba(236, 124, 38, 0.5);
-    z-index: 1001; /* Поверх шапки */
+    z-index: 1001;
     transition: left 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
     box-shadow: 5px 0 30px rgba(0, 0, 0, 0.5);
 }
@@ -137,6 +136,8 @@ header {
 .sidebar-menu {
     list-style: none;
     padding: 20px;
+    overflow-y: auto;
+    max-height: calc(100% - 100px);
 }
 
 .sidebar-menu li {
@@ -190,7 +191,7 @@ header {
 }
 
 /* ==========================================
-   4. УВЕДОМЛЕНИЯИ МЕНЮ ПОЛЬЗОВАТЕЛЯ
+   4. УВЕДОМЛЕНИЯ И МЕНЮ ПОЛЬЗОВАТЕЛЯ
    ========================================== */
 .toast-notification {
     position: fixed;
@@ -315,7 +316,7 @@ header {
 }
 
 /* ==========================================
-   5. ОСНОВНОЙ КОНТЕНТ (MAIN & SECTIONS)
+   5. ОСНОВНОЙ КОНТЕНТ И СЕКЦИИ
    ========================================== */
 main {
     padding-top: 120px;
@@ -414,107 +415,117 @@ li {
     box-shadow: 0 20px 45px rgba(236, 124, 38, 0.4);
 }
 
-.game-info {
-    background: linear-gradient(135deg, rgba(40, 40, 40, 0.9), rgba(30, 30, 30, 0.9));
-    border: 3px solid rgba(236, 124, 38, 0.5);
+/* ==========================================
+   6. СЕКЦИИ С ЦВЕТНЫМИ БЛОКАМИ И СВЕЧЕНИЕМ
+   ========================================== */
+
+/* 1. БАЗОВЫЙ СТИЛЬ ДЛЯ ВСЕХ СЕКЦИЙ */
+.section, .game-info {
+    background: rgba(20, 20, 25, 0.92);
+    border-left: 6px solid #ec7c26;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), 0 0 25px rgba(236, 124, 38, 0.15);
     border-radius: 20px;
-    padding: 30px;
-    margin-top: 40px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-    backdrop-filter: blur(10px);
-    position: relative;
-    z-index: 2;
-    transition: all 0.3s ease;
-}
-
-.game-info:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 25px 50px rgba(236, 124, 38, 0.2);
-    border-color: rgba(236, 124, 38, 0.8);
-}
-
-.game-info::before {
-    content: '';
-    position: absolute;
-    top: -2px;
-    left: -2px;
-    right: -2px;
-    bottom: -2px;
-    background: linear-gradient(45deg, #ec7c26, #ff9a3d, #ec7c26);
-    border-radius: 22px;
-    z-index: -1;
-    opacity: 0.3;
-    animation: borderGlow 3s ease-in-out infinite;
-}
-
-.section {
-    background: linear-gradient(135deg, rgba(40, 40, 40, 0.9), rgba(30, 30, 30, 0.9));
     padding: 35px;
     margin: 50px auto;
-    border-radius: 20px;
-    box-shadow: 0 20px 45px rgba(0,0,0,0.3);
-    font-family: 'Roboto', sans-serif;
-    font-size: 16px;
     max-width: 900px;
-    scroll-margin-top: 100px;
-    border: 3px solid transparent;
-    backdrop-filter: blur(10px);
     position: relative;
     z-index: 2;
-    transition: all 0.3s ease;
+    transition: all 0.4s ease;
 }
 
-.section::before {
-    content: '';
-    position: absolute;
-    top: -2px;
-    left: -2px;
-    right: -2px;
-    bottom: -2px;
-    background: linear-gradient(45deg, var(--border-color, #ec7c26), transparent, var(--border-color, #ec7c26));
-    border-radius: 22px;
-    z-index: -1;
-    opacity: 0.4;
-    animation: sectionGlow 4s ease-in-out infinite;
+/* 2. УНИКАЛЬНЫЕ ЦВЕТА ДЛЯ КАЖДОЙ СЕКЦИИ */
+#about { 
+    border-left-color: #4CAF50; 
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), 0 0 30px rgba(76, 175, 80, 0.2); 
+}
+#features { 
+    border-left-color: #2196F3; 
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), 0 0 30px rgba(33, 150, 243, 0.2); 
+}
+#why { 
+    border-left-color: #FF9800; 
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 152, 0, 0.2); 
+}
+#tips { 
+    border-left-color: #9C27B0; 
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), 0 0 30px rgba(156, 39, 176, 0.2); 
+}
+#contact { 
+    border-left-color: #E91E63; 
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), 0 0 30px rgba(233, 30, 99, 0.2); 
 }
 
-.section:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+.game-info { 
+    border-left-color: #ec7c26; 
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), 0 0 30px rgba(236, 124, 38, 0.2); 
 }
 
-#about { --border-color: #4CAF50; }
-#features { --border-color: #2196F3; }
-#why { --border-color: #FF9800; }
-#tips { --border-color: #9C27B0; }
+/* 3. ЭФФЕКТ ПРИ НАВЕДЕНИИ — УСИЛИВАЕМ СВЕЧЕНИЕ */
+#about:hover { box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), 0 0 50px rgba(76, 175, 80, 0.4); }
+#features:hover { box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), 0 0 50px rgba(33, 150, 243, 0.4); }
+#why:hover { box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), 0 0 50px rgba(255, 152, 0, 0.4); }
+#tips:hover { box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), 0 0 50px rgba(156, 39, 176, 0.4); }
+#contact:hover { box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), 0 0 50px rgba(233, 30, 99, 0.4); }
+.game-info:hover { box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), 0 0 50px rgba(236, 124, 38, 0.4); }
 
-.section ul {
-    background: rgba(236, 124, 38, 0.1);
-    border-radius: 15px;
-    padding: 25px;
-    border-left: 4px solid #ec7c26;
-    list-style: none; /* Убираем стандартные маркеры списков */
-}
-
-.section li {
-    background: rgba(255, 255, 255, 0.1);
-    padding: 12px 18px;
-    margin: 10px 0;
-    border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-    border-left: 3px solid #ec7c26;
-    transition: all 0.3s ease;
-    backdrop-filter: blur(5px);
-}
-
-.section li:hover {
-    background: rgba(236, 124, 38, 0.2);
-    transform: translateX(8px);
-    border-left: 3px solid #ff9a3d;
+.section:hover, .game-info:hover {
+    transform: translateY(-5px) scale(1.01);
 }
 
 /* ==========================================
-   6. МОДАЛЬНОЕ ОКНО И ПОДВАЛ (FOOTER)
+   7. ЦВЕТНЫЕ СПИСКИ И ПУНКТЫ
+   ========================================== */
+
+/* --- ФОН ДЛЯ ВСЕХ СПИСКОВ --- */
+.section ul {
+    background: rgba(236, 124, 38, 0.08);
+    border-radius: 15px;
+    padding: 20px 25px;
+    list-style: none;
+    border-left: 4px solid rgba(236, 124, 38, 0.3);
+}
+
+/* --- УНИКАЛЬНЫЙ ЦВЕТ ДЛЯ КАЖДОЙ СЕКЦИИ (фон списка) --- */
+#about ul { background: rgba(76, 175, 80, 0.08); border-left-color: rgba(76, 175, 80, 0.3); }
+#features ul { background: rgba(33, 150, 243, 0.08); border-left-color: rgba(33, 150, 243, 0.3); }
+#why ul { background: rgba(255, 152, 0, 0.08); border-left-color: rgba(255, 152, 0, 0.3); }
+#tips ul { background: rgba(156, 39, 176, 0.08); border-left-color: rgba(156, 39, 176, 0.3); }
+#contact ul { background: rgba(233, 30, 99, 0.08); border-left-color: rgba(233, 30, 99, 0.3); }
+
+/* --- КАЖДЫЙ ПУНКТ СПИСКА (теперь цветной!) --- */
+.section li {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px 18px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border-left: 4px solid #555;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+    color: #e0e0e0;
+}
+
+/* --- ЦВЕТНЫЕ РАМКИ ДЛЯ ПУНКТОВ СПИСКА (по секциям) --- */
+#about li { border-left-color: rgba(76, 175, 80, 0.6); }
+#features li { border-left-color: rgba(33, 150, 243, 0.6); }
+#why li { border-left-color: rgba(255, 152, 0, 0.6); }
+#tips li { border-left-color: rgba(156, 39, 176, 0.6); }
+#contact li { border-left-color: rgba(233, 30, 99, 0.6); }
+
+/* --- ПРИ НАВЕДЕНИИ НА ПУНКТ — УСИЛИВАЕМ ЦВЕТ --- */
+.section li:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateX(8px);
+    border-left: 4px solid #ff9a3d;
+}
+
+#about li:hover { border-left-color: #4CAF50; }
+#features li:hover { border-left-color: #2196F3; }
+#why li:hover { border-left-color: #FF9800; }
+#tips li:hover { border-left-color: #9C27B0; }
+#contact li:hover { border-left-color: #E91E63; }
+
+/* ==========================================
+   8. МОДАЛЬНОЕ ОКНО И ПОДВАЛ (FOOTER)
    ========================================== */
 footer {
     background: linear-gradient(135deg, rgba(30, 30, 30, 0.95), rgba(20, 20, 20, 0.95));
@@ -663,8 +674,151 @@ footer p {
     height: 0;
 }
 
+/* =================================================
+   9. КРАСИВЫЕ РАМКИ ВНУТРИ БЛОКОВ (HIGHLIGHT BOXES)
+   ================================================= */
+
+.highlight-box {
+    padding: 20px 25px;
+    margin: 15px 0;
+    border-radius: 14px;
+    border-left: 6px solid #ec7c26;
+    background: rgba(236, 124, 38, 0.06);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.highlight-box:hover {
+    transform: translateX(6px);
+    background: rgba(236, 124, 38, 0.12);
+}
+
+/* ЦВЕТНЫЕ ВАРИАНТЫ РАМОК */
+.highlight-box.orange {
+    border-left-color: #ec7c26;
+    background: rgba(236, 124, 38, 0.06);
+}
+
+.highlight-box.orange:hover {
+    background: rgba(236, 124, 38, 0.14);
+}
+
+.highlight-box.cyan {
+    border-left-color: #4ecdc4;
+    background: rgba(78, 205, 196, 0.06);
+}
+
+.highlight-box.cyan:hover {
+    background: rgba(78, 205, 196, 0.14);
+}
+
+.highlight-box.green {
+    border-left-color: #4CAF50;
+    background: rgba(76, 175, 80, 0.06);
+}
+
+.highlight-box.green:hover {
+    background: rgba(76, 175, 80, 0.14);
+}
+
+.highlight-box.blue {
+    border-left-color: #2196F3;
+    background: rgba(33, 150, 243, 0.06);
+}
+
+.highlight-box.blue:hover {
+    background: rgba(33, 150, 243, 0.14);
+}
+
+.highlight-box.purple {
+    border-left-color: #9C27B0;
+    background: rgba(156, 39, 176, 0.06);
+}
+
+.highlight-box.purple:hover {
+    background: rgba(156, 39, 176, 0.14);
+}
+
+.highlight-box.pink {
+    border-left-color: #E91E63;
+    background: rgba(233, 30, 99, 0.06);
+}
+
+.highlight-box.pink:hover {
+    background: rgba(233, 30, 99, 0.14);
+}
+
+.highlight-box p {
+    margin: 0 !important;
+}
+
+/* ==============================================
+   10. УНИФИЦИРОВАННЫЕ БЛОКИ (ОДИНАКОВАЯ ШИРИНА)
+   ============================================== */
+
+/* Убираем лишние отступы у списков, чтобы они были как у highlight-box */
+.uniform-list {
+    list-style: none;
+    padding: 18px 22px !important;
+    margin: 15px 0 !important;
+    border-radius: 14px;
+    border-left: 6px solid #2196F3;
+    background: rgba(33, 150, 243, 0.06);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.uniform-list li {
+    padding: 10px 15px !important;
+    margin: 6px 0 !important;
+    border-radius: 10px;
+    border-left: 3px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.04);
+    transition: all 0.3s ease;
+}
+
+.uniform-list li:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(6px);
+    border-left-color: #ff9a3d;
+}
+
+/* --- ЦВЕТА ДЛЯ КАЖДОЙ СЕКЦИИ --- */
+#features .uniform-list {
+    border-left-color: #2196F3;
+    background: rgba(33, 150, 243, 0.06);
+}
+
+#tips .uniform-list {
+    border-left-color: #9C27B0;
+    background: rgba(156, 39, 176, 0.06);
+}
+
+#contact .uniform-list {
+    border-left-color: #E91E63;
+    background: rgba(233, 30, 99, 0.06);
+}
+
+/* Одинаковые отступы для всех внутренних блоков */
+.highlight-box,
+.uniform-list {
+    padding: 18px 22px !important;
+    margin: 15px 0 !important;
+    border-radius: 14px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Чтобы все секции были одинаковой ширины */
+.section,
+.game-info {
+    max-width: 900px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
 /* ==========================================
-   7. АНИМАЦИИ
+   11. АНИМАЦИИ
    ========================================== */
 @keyframes slideIn {
     from { opacity: 0; transform: translateY(-20px); }
@@ -686,18 +840,8 @@ footer p {
     100% { opacity: 1; }
 }
 
-@keyframes borderGlow {
-    0%, 100% { opacity: 0.3; }
-    50% { opacity: 0.6; }
-}
-
-@keyframes sectionGlow {
-    0%, 100% { opacity: 0.4; }
-    50% { opacity: 0.7; }
-}
-
 /* ==========================================
-   8. АДАПТИВНОСТЬ (МОБИЛЬНЫЕ УСТРОЙСТВА)
+   12. АДАПТИВНОСТЬ (МОБИЛЬНЫЕ УСТРОЙСТВА)
    ========================================== */
 @media(max-width: 600px) {
     header {
@@ -729,15 +873,10 @@ footer p {
         font-size: 1.2em;
     }
 
-    .section {
+    .section, .game-info {
         margin: 30px 10px;
         padding: 20px;
         scroll-margin-top: 90px;
-    }
-
-    .game-info {
-        padding: 20px;
-        margin: 30px 10px;
     }
 
     .kartina img {

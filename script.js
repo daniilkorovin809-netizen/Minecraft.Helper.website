@@ -1,18 +1,26 @@
+// Вспомогательная функция для безопасного вывода текста (защита от XSS)
+function escapeHTML(str) {
+    if (!str) return '';
+    return str.replace(/[&<>'"]/g, 
+        tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+    );
+}
 
 let currentUser = null;
 
-
 function renderMenu() {
     const menuContainer = document.getElementById('mainMenu');
+    if (!menuContainer) return;
     
     if (currentUser) {
+        const cleanName = escapeHTML(currentUser.username);
         menuContainer.innerHTML = `
             <a href="#top">Главное</a>
             <a href="#about">О нас</a>
             <a href="#contact">Контакты</a>
             <div class="user-profile">
-                <div class="user-avatar">${currentUser.username.charAt(0).toUpperCase()}</div>
-                <div class="user-name">${currentUser.username}</div>
+                <div class="user-avatar">${cleanName.charAt(0).toUpperCase()}</div>
+                <div class="user-name">${cleanName}</div>
                 <button class="logout-btn" onclick="logoutUser()">Выйти</button>
             </div>
         `;
@@ -27,6 +35,7 @@ function renderMenu() {
     
     renderSidebar();
     
+    // Настройка плавной прокрутки для ссылок
     document.querySelectorAll('.menu a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
@@ -57,7 +66,8 @@ function renderSidebar() {
     const sidebarUserStatus = document.getElementById('sidebarUserStatus');
     
     if (currentUser) {
-        sidebarUserStatus.innerHTML = `✅ Добро пожаловать, ${currentUser.username}!`;
+        const cleanName = escapeHTML(currentUser.username);
+        sidebarUserStatus.innerHTML = `✅ Добро пожаловать, ${cleanName}!`;
         sidebarUserStatus.style.color = "#4ecdc4";
         
         sidebarMenu.innerHTML = `
@@ -168,27 +178,48 @@ function closeRegistration() {
     document.getElementById('registrationForm').reset();
 }
 
+// Проверка, что пароль состоит только из английских символов
+function isEnglishPassword(password) {
+    const engRegex = /^[A-Za-z0-9!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]+$/;
+    return engRegex.test(password);
+}
+
 function registerUser(event) {
     event.preventDefault();
     
-    const username = document.getElementById('username').value;
-    const email = document.getElementById('email').value;
+    const username = document.getElementById('username').value.trim();
+    const email = document.getElementById('email').value.trim();
     const password = document.getElementById('password').value;
     const message = document.getElementById('message');
     
     message.style.display = 'none';
     message.className = 'message';
     
+    // 1. Проверка на заполненность
     if (!username || !email || !password) {
         showMessage('Заполните все поля!', 'error');
         return false;
     }
+
+    // 2. Ограничение длины имени (до 14 символов)
+    if (username.length > 14) {
+        showMessage('Имя пользователя не должно превышать 14 символов!', 'error');
+        return false;
+    }
     
+    // 3. Проверка длины пароля
     if (password.length < 6) {
         showMessage('Пароль должен быть минимум 6 символов', 'error');
         return false;
     }
+
+    // 4. Проверка пароля только на английские символы
+    if (!isEnglishPassword(password)) {
+        showMessage('Пароль должен содержать только английские символы!', 'error');
+        return false;
+    }
     
+    // 5. Проверка корректности email
     if (!isValidEmail(email)) {
         showMessage('Введите корректный email', 'error');
         return false;
@@ -202,12 +233,13 @@ function registerUser(event) {
     
     localStorage.setItem('minecraftUser', JSON.stringify(currentUser));
     
-    showMessage(`Добро пожаловать, ${username}! Регистрация успешна.`, 'success');
+    const safeUsername = escapeHTML(username);
+    showMessage(`Добро пожаловать, ${safeUsername}! Регистрация успешна.`, 'success');
     renderMenu();
     
     setTimeout(() => {
         closeRegistration();
-        showToast(`🎉 Добро пожаловать в мир Minecraft, ${username}! Теперь вам доступно боковое меню! 🎉`);
+        showToast(`🎉 Добро пожаловать в мир Minecraft, ${safeUsername}! Теперь вам доступно боковое меню! 🎉`);
     }, 1500);
     
     return false;
@@ -245,4 +277,3 @@ document.addEventListener('DOMContentLoaded', function() {
     checkSavedUser();
     renderMenu();
 });
-

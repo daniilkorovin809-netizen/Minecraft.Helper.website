@@ -1,35 +1,29 @@
-# Minecraft.Helper.website
 # ⛏️ Minecraft Helper
 
-**Just a site for Minecraft players**
+**Сайт для русскоязычных игроков Minecraft**
+
+🌐 **Сайт:** https://daniilkorovin809-netizen.github.io/Minecraft.Helper.website/
+📽️ **Презентация:** https://daniilkorovin809-netizen.github.io/Minecraft.Helper.website/Presentation.html
 
 ## 📖 О проекте
-Этот сайт создан для русскоязычных игроков Minecraft. Здесь вы найдете:
-- Информацию об игре
+
+Сайт создан, чтобы помочь игрокам Minecraft быстро находить нужную информацию и осваивать новые механики игры. Сейчас здесь:
+
+- Информация об игре и её режимах
+- История и развитие Minecraft
 - Полезные советы для новичков
-- Систему регистрации
-- (в будущем) Крафт верстак, зельеварку и консольные команды
+
+В планах: крафт-верстак, зельеварка и консольные команды.
 
 ## 🛠️ Технологии
+
 - HTML5
 - CSS3
-- JavaScript
+- JavaScript (без фреймворков)
 - GitHub Pages
 
-## 🎯 Цель проекта
-Помочь игрокам Minecraft быстро находить нужную информацию и учиться новым механикам игры.
-
-## 🌐 Сайт
-https://daniilkorovin809-netizen.github.io/Minecraft.Helper.website/
-
 ## 👨‍💻 Автор
-daniilkorovin809-netizen
 
-## 📅 Год создания
-2026
+[daniilkorovin809-netizen](https://github.com/daniilkorovin809-netizen)
 
-## Ссылка на презентацию
-https://daniilkorovin809-netizen.github.io/Minecraft.Helper.website/Presentation.html
-
-
-
+© 2026
